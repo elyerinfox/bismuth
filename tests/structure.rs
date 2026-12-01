@@ -87,7 +87,8 @@ fn unsafe_is_confined_to_the_trusted_computing_base() {
         let tcb = TCB.contains(&f.path.as_str())
             || f.path.starts_with("src/arch/x86_64/")
             || f.path.starts_with("src/arch/aarch64/")
-            || f.path.starts_with("src/arch/cortex_a/");
+            || f.path.starts_with("src/arch/cortex_a/")
+            || f.path.starts_with("src/arch/mips/");
         let opts_in = f.text.contains("#![allow(unsafe_code)]") || f.text.contains("#[allow(unsafe_code)]");
         assert_eq!(opts_in, tcb, "{}: unsafe opt-in must match the TCB allow-list", f.path);
         assert_eq!(f.safety == "TCB (unsafe allowed)", tcb, "{}: safety classification", f.path);

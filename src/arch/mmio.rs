@@ -33,6 +33,25 @@ impl Mmio {
         (self.base + offset) as *mut u32
     }
 
+    fn addr8(&self, offset: usize) -> *mut u8 {
+        assert!(offset < self.len, "MMIO byte offset {offset:#x} out of range");
+        (self.base + offset) as *mut u8
+    }
+
+    /// Read one byte from a byte-addressed peripheral register.
+    #[inline]
+    pub fn read8(&self, offset: usize) -> u8 {
+        // SAFETY: `new`'s contract makes every in-range byte a valid register byte.
+        unsafe { self.addr8(offset).read_volatile() }
+    }
+
+    /// Write one byte to a byte-addressed peripheral register.
+    #[inline]
+    pub fn write8(&self, offset: usize, value: u8) {
+        // SAFETY: as for `read8`.
+        unsafe { self.addr8(offset).write_volatile(value) }
+    }
+
     #[inline]
     pub fn read32(&self, offset: usize) -> u32 {
         // SAFETY: `new`'s contract makes every in-range, aligned offset a valid register.
