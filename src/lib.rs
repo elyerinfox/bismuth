@@ -47,6 +47,7 @@
 //!
 //! Classification: support · crate root · safe · always
 #![cfg_attr(not(test), no_std)]
+#![cfg_attr(target_arch = "mips", feature(asm_experimental_arch))]
 #![deny(unsafe_code)]
 #![warn(rust_2018_idioms)]
 

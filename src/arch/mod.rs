@@ -38,10 +38,21 @@ pub mod aarch64;
 #[cfg(all(target_arch = "aarch64", target_os = "none"))]
 pub use aarch64 as port;
 
+#[cfg(all(target_arch = "mips", target_os = "none"))]
+pub mod mips;
+#[cfg(all(target_arch = "mips", target_os = "none"))]
+pub use mips as port;
+
 #[cfg(not(target_os = "none"))]
 pub mod host;
 #[cfg(not(target_os = "none"))]
 pub use host as port;
 
-#[cfg(all(target_os = "none", not(target_arch = "arm"), not(target_arch = "x86_64"), not(target_arch = "aarch64")))]
-compile_error!("bismuth: no port for this architecture yet (supported: Cortex-M3/M4/M7/M33, x86-64, aarch64 Cortex-A, host simulator)");
+#[cfg(all(
+    target_os = "none",
+    not(target_arch = "arm"),
+    not(target_arch = "x86_64"),
+    not(target_arch = "aarch64"),
+    not(target_arch = "mips")
+))]
+compile_error!("bismuth: no port for this architecture yet (supported: Cortex-M3/M4/M7/M33, MIPS32r2, x86-64, aarch64 Cortex-A, host simulator)");
