@@ -26,6 +26,8 @@ freertos-compat = []
 net = []
 # IPv4/TCP/UDP/ICMP via smoltcp plus the socket API.
 net-ip = ["net", "dep:smoltcp"]
+# Generic allocation-free L2 learning bridge and PacketHook adapter.
+net-bridge = ["net"]
 # Static packet-filter engine (RuleSet + ConnTrack) with iptables/pf-style builders.
 net-filter = ["net"]
 # Entropy/CSPRNG and the keystore (security domains themselves are always built).

@@ -31,6 +31,8 @@
 //!
 //! Classification: L3 services · net: core and net task · safe · net
 
+#[cfg(feature = "net-bridge")]
+pub mod bridge;
 pub mod buf;
 pub mod csum;
 pub mod device;
